@@ -1,266 +1,643 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Winter 2027 Schedule</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winter 2027 Schedule</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; }
+  </style>
 </head>
+
 <body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen">
-    <div class="p-4 md:p-8">
-        <div class="max-w-6xl mx-auto">
-            <!-- Header -->
-            <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
-                <h1 class="text-3xl font-bold text-slate-800 mb-2">Winter 2027 Schedule</h1>
-                <p class="text-slate-600">Public Health Program</p>
-            </div>
+  <div class="p-4 md:p-8">
+    <div class="max-w-6xl mx-auto">
 
-            <!-- Day Selector -->
-            <div class="bg-white rounded-2xl shadow-lg p-4 mb-6 overflow-x-auto">
-                <div class="flex gap-2 min-w-max" id="daySelector">
-                    <button onclick="selectDay('MONDAY')" class="day-btn px-6 py-3 rounded-xl font-semibold transition-all" data-day="MONDAY">MONDAY</button>
-                    <button onclick="selectDay('TUESDAY')" class="day-btn px-6 py-3 rounded-xl font-semibold transition-all" data-day="TUESDAY">TUESDAY</button>
-                    <button onclick="selectDay('WEDNESDAY')" class="day-btn px-6 py-3 rounded-xl font-semibold transition-all" data-day="WEDNESDAY">WEDNESDAY</button>
-                    <button onclick="selectDay('THURSDAY')" class="day-btn px-6 py-3 rounded-xl font-semibold transition-all" data-day="THURSDAY">THURSDAY</button>
-                    <button onclick="selectDay('FRIDAY')" class="day-btn px-6 py-3 rounded-xl font-semibold transition-all" data-day="FRIDAY">FRIDAY</button>
-                    <button onclick="selectDay('SATURDAY')" class="day-btn px-6 py-3 rounded-xl font-semibold transition-all" data-day="SATURDAY">SATURDAY</button>
-                </div>
-            </div>
+      <!-- Header -->
+      <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+        <h1 class="text-3xl font-bold text-slate-800 mb-2">Winter 2027 Schedule</h1>
+        <p class="text-slate-600">Public Health Program</p>
+      </div>
 
-            <!-- Schedule Display -->
-            <div id="scheduleContainer"></div>
-
-            <!-- Summary -->
-            <div class="bg-white rounded-2xl shadow-lg p-6 mt-6">
-                <h3 class="text-lg font-bold text-slate-800 mb-3">Weekly Summary</h3>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="bg-emerald-50 rounded-lg p-4">
-                        <p class="text-sm text-slate-600">Total Classes</p>
-                        <p class="text-2xl font-bold text-emerald-600" id="totalClasses">10</p>
-                    </div>
-                    <div class="bg-blue-50 rounded-lg p-4">
-                        <p class="text-sm text-slate-600">Unique Courses</p>
-                        <p class="text-2xl font-bold text-blue-600">6</p>
-                    </div>
-                    <div class="bg-purple-50 rounded-lg p-4">
-                        <p class="text-sm text-slate-600">Class Days</p>
-                        <p class="text-2xl font-bold text-purple-600">5</p>
-                    </div>
-                </div>
-            </div>
+      <!-- Day Selector -->
+      <div class="bg-white rounded-2xl shadow-lg p-4 mb-4 overflow-x-auto">
+        <div class="flex gap-2 min-w-max" id="daySelector">
+          <button onclick="selectDay('MONDAY')" class="day-btn px-6 py-3 rounded-xl font-semibold transition-all" data-day="MONDAY">MONDAY</button>
+          <button onclick="selectDay('TUESDAY')" class="day-btn px-6 py-3 rounded-xl font-semibold transition-all" data-day="TUESDAY">TUESDAY</button>
+          <button onclick="selectDay('WEDNESDAY')" class="day-btn px-6 py-3 rounded-xl font-semibold transition-all" data-day="WEDNESDAY">WEDNESDAY</button>
+          <button onclick="selectDay('THURSDAY')" class="day-btn px-6 py-3 rounded-xl font-semibold transition-all" data-day="THURSDAY">THURSDAY</button>
+          <button onclick="selectDay('FRIDAY')" class="day-btn px-6 py-3 rounded-xl font-semibold transition-all" data-day="FRIDAY">FRIDAY</button>
+          <button onclick="selectDay('SATURDAY')" class="day-btn px-6 py-3 rounded-xl font-semibold transition-all" data-day="SATURDAY">SATURDAY</button>
         </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center justify-end mb-6 gap-2">
+        <button onclick="openModalForAdd()"
+          class="bg-emerald-600 text-white px-5 py-2 rounded-xl font-semibold shadow hover:bg-emerald-700 transition">
+          + Add Class
+        </button>
+        <button onclick="resetToDefaults()"
+          class="bg-slate-200 text-slate-700 px-5 py-2 rounded-xl font-semibold hover:bg-slate-300 transition">
+          Reset
+        </button>
+      </div>
+
+      <!-- Schedule Display -->
+      <div id="scheduleContainer"></div>
+
+      <!-- Summary -->
+      <div class="bg-white rounded-2xl shadow-lg p-6 mt-6">
+        <h3 class="text-lg font-bold text-slate-800 mb-3">Weekly Summary</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-emerald-50 rounded-lg p-4">
+            <p class="text-sm text-slate-600">Total Classes</p>
+            <p class="text-2xl font-bold text-emerald-600" id="totalClasses">0</p>
+          </div>
+          <div class="bg-blue-50 rounded-lg p-4">
+            <p class="text-sm text-slate-600">Unique Courses</p>
+            <p class="text-2xl font-bold text-blue-600" id="uniqueCourses">0</p>
+          </div>
+          <div class="bg-purple-50 rounded-lg p-4">
+            <p class="text-sm text-slate-600">Class Days</p>
+            <p class="text-2xl font-bold text-purple-600" id="classDays">0</p>
+          </div>
+        </div>
+      </div>
+
     </div>
+  </div>
 
-    <script>
-        const scheduleData = {
-            MONDAY: [
-                {
-                    time: '8:00-9:45',
-                    course: 'PH 111',
-                    title: 'Eval MedCare Improve PopHealth',
-                    instructor: 'Goodman',
-                    units: '0.5 units',
-                    location: 'M/W 8:15-9:55AM',
-                    weeks: 'Weeks 1-5',
-                    color: 'bg-yellow-100 border-yellow-400'
-                }
-            ],
-            TUESDAY: [
-                {
-                    time: '10:15-11:45',
-                    course: 'PH 137',
-                    title: 'Global Health Equity & One Health',
-                    instructor: 'Adams & Lamb',
-                    units: '1.0 unit',
-                    location: 'Tu/Th 10:15-11:55AM',
-                    color: 'bg-green-100 border-green-400'
-                }
-            ],
-            WEDNESDAY: [
-                {
-                    time: '8:00-9:45',
-                    course: 'PH 111',
-                    title: 'Eval MedCare Improve PopHealth',
-                    instructor: 'Goodman',
-                    units: '0.5 units',
-                    location: 'M/W 8:15-9:55AM',
-                    weeks: 'Weeks 1-5',
-                    color: 'bg-yellow-100 border-yellow-400'
-                },
-                {
-                    time: '1:05-2:45',
-                    course: 'PH 117',
-                    title: 'Intro to Quality Improvement',
-                    instructor: 'Altomare & Valeras',
-                    units: '1.0 unit',
-                    location: 'W/Th 1:05-2:45PM',
-                    color: 'bg-yellow-100 border-yellow-400'
-                },
-                {
-                    time: '3:00-5:30',
-                    course: 'PH 152',
-                    title: 'Leading Change in Health Policy',
-                    instructor: 'Mishra',
-                    units: '0.50 units',
-                    location: 'W 3:00-5:30PM',
-                    weeks: 'Weeks 1-5',
-                    color: 'bg-blue-100 border-blue-400'
-                }
-            ],
-            THURSDAY: [
-                {
-                    time: '1:05-2:45',
-                    course: 'PH 117',
-                    title: 'Intro to Quality Improvement',
-                    instructor: 'Altomare & Valeras',
-                    units: '1.0 unit',
-                    location: 'W/Th 1:05-2:45PM',
-                    color: 'bg-yellow-100 border-yellow-400'
-                }
-            ],
-            FRIDAY: [
-                {
-                    time: '8:30-10:00',
-                    course: 'PH 111',
-                    title: 'Eval MedCare Improve PopHealth',
-                    instructor: 'FINAL EXAM: Remsen 320 & 32%',
-                    special: 'FEB 5th ONLY @ 8:30 - 10:00am',
-                    color: 'bg-red-100 border-red-400'
-                },
-                {
-                    time: '9:00-12:00',
-                    course: 'PH 161',
-                    title: 'Independent Internship Part 1',
-                    instructor: 'Longacre/Westling',
-                    units: '0.25 unit, Vail 710',
-                    color: 'bg-pink-100 border-pink-400'
-                },
-                {
-                    time: '1:05-1:55',
-                    course: 'PH 161',
-                    title: 'Independent Internship Part 1',
-                    instructor: 'Longacre/Westling',
-                    units: '0.25 unit',
-                    location: 'F 1:05-1:55PM',
-                    color: 'bg-pink-100 border-pink-400'
-                }
-            ],
-            SATURDAY: []
-        };
+  <!-- Modal -->
+  <div id="modal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl">
+      <div class="flex items-start justify-between gap-4">
+        <h2 id="modalTitle" class="text-xl font-bold mb-4">Add a Class</h2>
+        <button onclick="closeModal()" class="text-slate-500 hover:text-slate-700">✕</button>
+      </div>
 
-        let currentDay = 'MONDAY';
+      <form onsubmit="saveClass(event)" class="space-y-3">
+        <div>
+          <label class="text-sm text-slate-600">Day</label>
+          <select id="day" class="w-full border rounded-lg p-2 mt-1">
+            <option>MONDAY</option><option>TUESDAY</option><option>WEDNESDAY</option>
+            <option>THURSDAY</option><option>FRIDAY</option><option>SATURDAY</option>
+          </select>
+        </div>
 
-        function selectDay(day) {
-            currentDay = day;
-            updateDayButtons();
-            renderSchedule();
+        <div>
+          <label class="text-sm text-slate-600">Time</label>
+          <input id="time" placeholder="e.g. 2:00-3:30" class="w-full border rounded-lg p-2 mt-1" required />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-sm text-slate-600">Course Code</label>
+            <input id="course" placeholder="e.g. PH 200" class="w-full border rounded-lg p-2 mt-1" required />
+          </div>
+          <div>
+            <label class="text-sm text-slate-600">Units</label>
+            <input id="units" placeholder="e.g. 1.0 unit" class="w-full border rounded-lg p-2 mt-1" />
+          </div>
+        </div>
+
+        <div>
+          <label class="text-sm text-slate-600">Title</label>
+          <input id="title" placeholder="Course Title" class="w-full border rounded-lg p-2 mt-1" required />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-sm text-slate-600">Instructor</label>
+            <input id="instructor" placeholder="Optional" class="w-full border rounded-lg p-2 mt-1" />
+          </div>
+          <div>
+            <label class="text-sm text-slate-600">Weeks</label>
+            <input id="weeks" placeholder="Optional (e.g. Weeks 1-5)" class="w-full border rounded-lg p-2 mt-1" />
+          </div>
+        </div>
+
+        <div>
+          <label class="text-sm text-slate-600">Location / Meeting pattern</label>
+          <input id="location" placeholder="Optional (e.g. Tu/Th 10:15-11:55AM)" class="w-full border rounded-lg p-2 mt-1" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-sm text-slate-600">Color</label>
+            <select id="color" class="w-full border rounded-lg p-2 mt-1">
+              <option value="bg-indigo-100 border-indigo-400">Indigo</option>
+              <option value="bg-emerald-100 border-emerald-400">Emerald</option>
+              <option value="bg-yellow-100 border-yellow-400">Yellow</option>
+              <option value="bg-blue-100 border-blue-400">Blue</option>
+              <option value="bg-pink-100 border-pink-400">Pink</option>
+              <option value="bg-red-100 border-red-400">Red</option>
+              <option value="bg-green-100 border-green-400">Green</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-sm text-slate-600">Special note</label>
+            <input id="special" placeholder="Optional" class="w-full border rounded-lg p-2 mt-1" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-4">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">
+            Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Defaults (preset schedule) ----------
+    const defaultSchedule = {
+      MONDAY: [
+        {
+          id: "ph111-mon",
+          time: '8:00-9:45',
+          course: 'PH 111',
+          title: 'Eval MedCare Improve PopHealth',
+          instructor: 'Goodman',
+          units: '0.5 units',
+          location: 'M/W 8:15-9:55AM',
+          weeks: 'Weeks 1-5',
+          color: 'bg-yellow-100 border-yellow-400'
         }
-
-        function updateDayButtons() {
-            const buttons = document.querySelectorAll('.day-btn');
-            buttons.forEach(btn => {
-                if (btn.dataset.day === currentDay) {
-                    btn.className = 'day-btn px-6 py-3 rounded-xl font-semibold transition-all bg-emerald-600 text-white shadow-md';
-                } else {
-                    btn.className = 'day-btn px-6 py-3 rounded-xl font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200';
-                }
-            });
+      ],
+      TUESDAY: [
+        {
+          id: "ph137-tue",
+          time: '10:15-11:45',
+          course: 'PH 137',
+          title: 'Global Health Equity & One Health',
+          instructor: 'Adams & Lamb',
+          units: '1.0 unit',
+          location: 'Tu/Th 10:15-11:55AM',
+          color: 'bg-green-100 border-green-400'
         }
+      ],
+      WEDNESDAY: [
+        {
+          id: "ph111-wed",
+          time: '8:00-9:45',
+          course: 'PH 111',
+          title: 'Eval MedCare Improve PopHealth',
+          instructor: 'Goodman',
+          units: '0.5 units',
+          location: 'M/W 8:15-9:55AM',
+          weeks: 'Weeks 1-5',
+          color: 'bg-yellow-100 border-yellow-400'
+        },
+        {
+          id: "ph117-wed",
+          time: '1:05-2:45',
+          course: 'PH 117',
+          title: 'Intro to Quality Improvement',
+          instructor: 'Altomare & Valeras',
+          units: '1.0 unit',
+          location: 'W/Th 1:05-2:45PM',
+          color: 'bg-yellow-100 border-yellow-400'
+        },
+        {
+          id: "ph152-wed",
+          time: '3:00-5:30',
+          course: 'PH 152',
+          title: 'Leading Change in Health Policy',
+          instructor: 'Mishra',
+          units: '0.50 units',
+          location: 'W 3:00-5:30PM',
+          weeks: 'Weeks 1-5',
+          color: 'bg-blue-100 border-blue-400'
+        }
+      ],
+      THURSDAY: [
+        {
+          id: "ph117-thu",
+          time: '1:05-2:45',
+          course: 'PH 117',
+          title: 'Intro to Quality Improvement',
+          instructor: 'Altomare & Valeras',
+          units: '1.0 unit',
+          location: 'W/Th 1:05-2:45PM',
+          color: 'bg-yellow-100 border-yellow-400'
+        }
+      ],
+      FRIDAY: [
+        {
+          id: "ph111-final-fri",
+          time: '8:30-10:00',
+          course: 'PH 111',
+          title: 'Eval MedCare Improve PopHealth',
+          instructor: 'FINAL EXAM: Remsen 320 & 32%',
+          special: 'FEB 5th ONLY @ 8:30 - 10:00am',
+          color: 'bg-red-100 border-red-400'
+        },
+        {
+          id: "ph161-fri-1",
+          time: '9:00-12:00',
+          course: 'PH 161',
+          title: 'Independent Internship Part 1',
+          instructor: 'Longacre/Westling',
+          units: '0.25 unit, Vail 710',
+          color: 'bg-pink-100 border-pink-400'
+        },
+        {
+          id: "ph161-fri-2",
+          time: '1:05-1:55',
+          course: 'PH 161',
+          title: 'Independent Internship Part 1',
+          instructor: 'Longacre/Westling',
+          units: '0.25 unit',
+          location: 'F 1:05-1:55PM',
+          color: 'bg-pink-100 border-pink-400'
+        }
+      ],
+      SATURDAY: []
+    };
 
-        function renderSchedule() {
-            const container = document.getElementById('scheduleContainer');
-            const schedule = scheduleData[currentDay];
+    const STORAGE_KEY = "scheduleData_v2";
 
-            if (schedule.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white rounded-2xl shadow-lg p-12 text-center">
-                        <svg class="w-16 h-16 text-slate-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                        </svg>
-                        <p class="text-slate-500 text-lg">No classes scheduled for this day</p>
+    let scheduleData = loadSchedule();
+    let currentDay = 'MONDAY';
+
+    // Editing state
+    let editing = { id: null, day: null };
+
+    function clone(obj) {
+      return (typeof structuredClone === "function") ? structuredClone(obj) : JSON.parse(JSON.stringify(obj));
+    }
+
+    function ensureIds(data) {
+      // Make sure every item has an id (for older saved versions)
+      for (const day of Object.keys(data)) {
+        data[day] = (data[day] || []).map(item => {
+          if (!item.id) item.id = genId();
+          return item;
+        });
+      }
+      return data;
+    }
+
+    function loadSchedule() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return ensureIds(clone(defaultSchedule));
+
+        const parsed = JSON.parse(raw);
+        const merged = clone(defaultSchedule);
+
+        for (const day of Object.keys(merged)) {
+          merged[day] = Array.isArray(parsed?.[day]) ? parsed[day] : merged[day];
+        }
+        return ensureIds(merged);
+      } catch {
+        return ensureIds(clone(defaultSchedule));
+      }
+    }
+
+    function saveSchedule() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(scheduleData));
+    }
+
+    function resetToDefaults() {
+      if (!confirm("Reset schedule to defaults? This will remove your custom edits/classes.")) return;
+      scheduleData = ensureIds(clone(defaultSchedule));
+      saveSchedule();
+      renderSchedule();
+      updateSummary();
+    }
+
+    function selectDay(day) {
+      currentDay = day;
+      updateDayButtons();
+      renderSchedule();
+    }
+
+    function updateDayButtons() {
+      document.querySelectorAll('.day-btn').forEach(btn => {
+        btn.className = (btn.dataset.day === currentDay)
+          ? 'day-btn px-6 py-3 rounded-xl font-semibold transition-all bg-emerald-600 text-white shadow-md'
+          : 'day-btn px-6 py-3 rounded-xl font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200';
+      });
+    }
+
+    // ---------- Sorting ----------
+    // Attempts to sort by the start time in "time" like "8:00-9:45" or "1:05-2:45" or "10:15-11:55AM"
+    function startMinutes(timeStr) {
+      if (!timeStr) return 999999;
+      const s = String(timeStr).toLowerCase().replace(/\s+/g, '');
+
+      // split on '-' or '–'
+      const parts = s.split(/-|–/);
+      const start = parts[0] || s;
+
+      // try to pick am/pm from the start, else from the whole string
+      let ampm = null;
+      const ampmInStart = start.match(/(am|pm)$/);
+      if (ampmInStart) ampm = ampmInStart[1];
+      if (!ampm) {
+        const ampmInAll = s.match(/(am|pm)/);
+        if (ampmInAll) ampm = ampmInAll[1];
+      }
+
+      const m = start.match(/(\d{1,2})(?::(\d{2}))?/);
+      if (!m) return 999999;
+
+      let hh = parseInt(m[1], 10);
+      let mm = parseInt(m[2] || "0", 10);
+
+      if (ampm) {
+        // 12-hour conversion
+        if (hh === 12) hh = 0;
+        if (ampm === "pm") hh += 12;
+      }
+      return hh * 60 + mm;
+    }
+
+    function getSortedDayItems(day) {
+      const items = scheduleData[day] || [];
+      return [...items].sort((a, b) => startMinutes(a.time) - startMinutes(b.time));
+    }
+
+    // ---------- Render ----------
+    function renderSchedule() {
+      const container = document.getElementById('scheduleContainer');
+      const schedule = getSortedDayItems(currentDay);
+
+      if (schedule.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl shadow-lg p-12 text-center">
+            <svg class="w-16 h-16 text-slate-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            <p class="text-slate-500 text-lg">No classes scheduled for this day</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '<div class="space-y-4">';
+      schedule.forEach(item => {
+        html += `
+          <div class="${item.color || 'bg-slate-100 border-slate-300'} border-l-4 rounded-xl shadow-md p-6 hover:shadow-xl transition-all">
+            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-2 flex-wrap">
+                  <span class="bg-white px-3 py-1 rounded-full text-sm font-semibold text-slate-700">${escapeHtml(item.course || '')}</span>
+                  ${item.weeks ? `<span class="bg-white px-3 py-1 rounded-full text-sm font-semibold text-slate-700">${escapeHtml(item.weeks)}</span>` : ''}
+                  ${item.special ? `<span class="bg-red-600 text-white px-3 py-1 rounded-full text-sm font-semibold">SPECIAL</span>` : ''}
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-800 mb-3">${escapeHtml(item.title || '')}</h3>
+
+                <div class="space-y-2">
+                  <div class="flex items-center gap-2 text-slate-700">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span class="font-semibold">${escapeHtml(item.time || '')}</span>
+                  </div>
+
+                  ${item.instructor ? `
+                    <div class="flex items-center gap-2 text-slate-700">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                      </svg>
+                      <span>${escapeHtml(item.instructor)}</span>
                     </div>
-                `;
-                return;
-            }
+                  ` : ''}
 
-            let html = '<div class="space-y-4">';
-            schedule.forEach(item => {
-                html += `
-                    <div class="${item.color} border-l-4 rounded-xl shadow-md p-6 hover:shadow-xl transition-all">
-                        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-                            <div class="flex-1">
-                                <div class="flex items-center gap-2 mb-2 flex-wrap">
-                                    <span class="bg-white px-3 py-1 rounded-full text-sm font-semibold text-slate-700">
-                                        ${item.course}
-                                    </span>
-                                    ${item.weeks ? `<span class="bg-white px-3 py-1 rounded-full text-sm font-semibold text-slate-700">${item.weeks}</span>` : ''}
-                                    ${item.special ? `<span class="bg-red-600 text-white px-3 py-1 rounded-full text-sm font-semibold">SPECIAL</span>` : ''}
-                                </div>
-                                
-                                <h3 class="text-xl font-bold text-slate-800 mb-3">
-                                    ${item.title}
-                                </h3>
-                                
-                                <div class="space-y-2">
-                                    <div class="flex items-center gap-2 text-slate-700">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                        </svg>
-                                        <span class="font-semibold">${item.time}</span>
-                                    </div>
-                                    
-                                    ${item.instructor ? `
-                                    <div class="flex items-center gap-2 text-slate-700">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                                        </svg>
-                                        <span>${item.instructor}</span>
-                                    </div>
-                                    ` : ''}
-                                    
-                                    ${item.location ? `
-                                    <div class="flex items-center gap-2 text-slate-700">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                        </svg>
-                                        <span>${item.location}</span>
-                                    </div>
-                                    ` : ''}
-                                    
-                                    ${item.units ? `
-                                    <div class="text-sm text-slate-600 mt-2">
-                                        ${item.units}
-                                    </div>
-                                    ` : ''}
-                                    
-                                    ${item.special ? `
-                                    <div class="bg-red-50 border border-red-200 rounded-lg p-3 mt-3">
-                                        <p class="text-red-800 font-semibold">${item.special}</p>
-                                    </div>
-                                    ` : ''}
-                                </div>
-                            </div>
-                        </div>
+                  ${item.location ? `
+                    <div class="flex items-center gap-2 text-slate-700">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                      </svg>
+                      <span>${escapeHtml(item.location)}</span>
                     </div>
-                `;
-            });
-            html += '</div>';
-            container.innerHTML = html;
+                  ` : ''}
+
+                  ${item.units ? `<div class="text-sm text-slate-600 mt-2">${escapeHtml(item.units)}</div>` : ''}
+
+                  ${item.special ? `
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-3 mt-3">
+                      <p class="text-red-800 font-semibold">${escapeHtml(item.special)}</p>
+                    </div>
+                  ` : ''}
+
+                  <div class="pt-3 flex gap-4">
+                    <button onclick="openModalForEdit('${escapeAttr(currentDay)}','${escapeAttr(item.id)}')"
+                      class="text-sm text-slate-700 underline hover:text-slate-900">
+                      Edit
+                    </button>
+                    <button onclick="deleteClass('${escapeAttr(currentDay)}','${escapeAttr(item.id)}')"
+                      class="text-sm text-slate-700 underline hover:text-slate-900">
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      html += '</div>';
+
+      container.innerHTML = html;
+    }
+
+    function deleteClass(day, id) {
+      if (!confirm("Delete this class?")) return;
+      scheduleData[day] = (scheduleData[day] || []).filter(x => x.id !== id);
+      saveSchedule();
+      renderSchedule();
+      updateSummary();
+    }
+
+    // ---------- Modal (Add/Edit) ----------
+    function openModal() {
+      const modal = document.getElementById("modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      editing = { id: null, day: null };
+      document.getElementById("modalTitle").textContent = "Add a Class";
+    }
+
+    function openModalForAdd() {
+      editing = { id: null, day: null };
+      document.getElementById("modalTitle").textContent = "Add a Class";
+      fillForm({
+        day: currentDay,
+        time: "",
+        course: "",
+        title: "",
+        instructor: "",
+        units: "",
+        location: "",
+        weeks: "",
+        special: "",
+        color: "bg-indigo-100 border-indigo-400"
+      });
+      openModal();
+    }
+
+    function openModalForEdit(day, id) {
+      const item = (scheduleData[day] || []).find(x => x.id === id);
+      if (!item) return;
+
+      editing = { id, day };
+      document.getElementById("modalTitle").textContent = "Edit Class";
+
+      fillForm({
+        day,
+        time: item.time || "",
+        course: item.course || "",
+        title: item.title || "",
+        instructor: item.instructor || "",
+        units: item.units || "",
+        location: item.location || "",
+        weeks: item.weeks || "",
+        special: item.special || "",
+        color: item.color || "bg-indigo-100 border-indigo-400"
+      });
+
+      openModal();
+    }
+
+    function fillForm(v) {
+      document.getElementById("day").value = v.day;
+      document.getElementById("time").value = v.time;
+      document.getElementById("course").value = v.course;
+      document.getElementById("title").value = v.title;
+      document.getElementById("instructor").value = v.instructor;
+      document.getElementById("units").value = v.units;
+      document.getElementById("location").value = v.location;
+      document.getElementById("weeks").value = v.weeks;
+      document.getElementById("special").value = v.special;
+      document.getElementById("color").value = v.color;
+    }
+
+    function readForm() {
+      const obj = {
+        day: document.getElementById("day").value,
+        time: document.getElementById("time").value.trim(),
+        course: document.getElementById("course").value.trim(),
+        title: document.getElementById("title").value.trim(),
+        instructor: document.getElementById("instructor").value.trim(),
+        units: document.getElementById("units").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        weeks: document.getElementById("weeks").value.trim(),
+        special: document.getElementById("special").value.trim(),
+        color: document.getElementById("color").value
+      };
+
+      // remove empty optional fields
+      for (const k of Object.keys(obj)) {
+        if (obj[k] === "") delete obj[k];
+      }
+      return obj;
+    }
+
+    function saveClass(e) {
+      e.preventDefault();
+      const data = readForm();
+
+      // basic required fields
+      if (!data.time || !data.course || !data.title || !data.day) return;
+
+      // EDIT
+      if (editing.id && editing.day) {
+        const oldDay = editing.day;
+        const newDay = data.day;
+
+        // find old item
+        const oldItem = (scheduleData[oldDay] || []).find(x => x.id === editing.id);
+        if (!oldItem) { closeModal(); return; }
+
+        // update fields (keep id)
+        const updated = { ...oldItem, ...data, id: editing.id };
+        delete updated.day; // day is not stored on item
+
+        // move days if changed
+        if (oldDay !== newDay) {
+          scheduleData[oldDay] = (scheduleData[oldDay] || []).filter(x => x.id !== editing.id);
+          scheduleData[newDay] = scheduleData[newDay] || [];
+          scheduleData[newDay].push(updated);
+          currentDay = newDay;
+        } else {
+          scheduleData[oldDay] = (scheduleData[oldDay] || []).map(x => x.id === editing.id ? updated : x);
         }
 
-        // Initialize
+        saveSchedule();
         updateDayButtons();
         renderSchedule();
+        updateSummary();
+        closeModal();
+        return;
+      }
 
-        // Calculate total classes
-        const totalClasses = Object.values(scheduleData).flat().length;
-        document.getElementById('totalClasses').textContent = totalClasses;
-    </script>
+      // ADD
+      const newItem = { ...data, id: genId() };
+      delete newItem.day;
+
+      scheduleData[data.day] = scheduleData[data.day] || [];
+      scheduleData[data.day].push(newItem);
+
+      saveSchedule();
+      currentDay = data.day;
+      updateDayButtons();
+      renderSchedule();
+      updateSummary();
+      closeModal();
+    }
+
+    // ---------- Summary ----------
+    function updateSummary() {
+      const all = Object.values(scheduleData).flat();
+      document.getElementById("totalClasses").textContent = all.length;
+
+      const courseSet = new Set(all.map(x => x.course).filter(Boolean));
+      document.getElementById("uniqueCourses").textContent = courseSet.size;
+
+      const daysWithClasses = Object.entries(scheduleData).filter(([_, arr]) => (arr || []).length > 0).length;
+      document.getElementById("classDays").textContent = daysWithClasses;
+    }
+
+    // ---------- Utils ----------
+    function genId() {
+      return "id-" + Math.random().toString(16).slice(2) + "-" + Date.now().toString(16);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    // For attributes inside onclick strings
+    function escapeAttr(str) {
+      return String(str).replaceAll("\\", "\\\\").replaceAll("'", "\\'");
+    }
+
+    // ---------- Initialize ----------
+    updateDayButtons();
+    renderSchedule();
+    updateSummary();
+  </script>
 </body>
 </html>
